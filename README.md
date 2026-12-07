@@ -1,5 +1,23 @@
 # Apify for Grok Build
 
+> [!IMPORTANT]
+> **This repository is deprecated and receives no further updates.** The Apify plugin for the Grok Build Terminal UI now ships from [apify/apify-cursor-plugin](https://github.com/apify/apify-cursor-plugin), the same package as the Grok Build desktop app (formerly Cursor). Existing installs keep working but do not switch over automatically. See [Migrating to apify-cursor-plugin](#migrating-to-apify-cursor-plugin).
+
+## Migrating to apify-cursor-plugin
+
+Remove the old copy first, then install from the new repo:
+
+```bash
+grok plugin uninstall apify
+grok plugin marketplace add apify/apify-cursor-plugin
+grok plugin install apify --trust
+grok plugin list
+```
+
+`grok plugin list` should show a single `apify` entry whose source is `apify-cursor-plugin`. Uninstall first: if both copies are installed, Grok registers two plugins named `apify` and loads only one of them. Run `grok inspect` to confirm the install: the `apify` plugin should provide 5 skills, 1 agent, and 1 MCP server.
+
+---
+
 Official Apify plugin for Grok Build. It adds the Apify MCP server, one `apify` routing agent, and five bundled skills for the main Apify workflows: using existing Actors, building and deploying your own Actors, actorizing existing projects, generating Actor output schemas, and integrating Apify into existing applications.
 
 > **Apify** is the largest marketplace of tools for AI: ready-made **Actors** you can run, or build your own. Find your Actor at [Apify Store](https://apify.com/store).
@@ -18,19 +36,7 @@ Official Apify plugin for Grok Build. It adds the Apify MCP server, one `apify` 
 
 ## Installation
 
-Install from this repo:
-
-```bash
-grok plugin install apify/apify-grok-build-plugin
-```
-
-Or from inside a Grok session:
-
-```
-/plugins install https://github.com/apify/apify-grok-build-plugin
-```
-
-Once listed in the xAI plugin marketplace, it will also be installable from the marketplace via the `/plugins` modal.
+New installs should use [apify/apify-cursor-plugin](https://github.com/apify/apify-cursor-plugin#terminal-ui-grok). See [Migrating to apify-cursor-plugin](#migrating-to-apify-cursor-plugin).
 
 ### Prerequisites
 
@@ -138,10 +144,7 @@ The executable requirements come from the skills themselves: Route 1 uses the MC
 
 ## Publishing
 
-This plugin is distributed through the [xAI Plugin Marketplace](https://github.com/xai-org/plugin-marketplace),
-pinned to a commit SHA of this repo. A GitHub Actions workflow re-pins the entry
-automatically on every push to `main`. See [.github/workflows/sync-marketplace.yml](.github/workflows/sync-marketplace.yml)
-for prerequisites and the submission flow.
+This repo is no longer published. The [xAI Plugin Marketplace](https://github.com/xai-org/plugin-marketplace) entry for `apify` points at [apify/apify-cursor-plugin](https://github.com/apify/apify-cursor-plugin) (`path: "apify"`).
 
 ## License
 
