@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Deprecated
+- This repository is replaced by [apify-cursor-plugin](https://github.com/apify/apify-cursor-plugin), which now serves both the Grok Build desktop app and the Terminal UI. The xAI marketplace sync workflow is removed.
+
 ### Changed
 - Apify MCP server URL now includes a `client=grok+build+plugin` query parameter (`https://mcp.apify.com/?client=grok+build+plugin`).
 
